@@ -1,0 +1,24 @@
+{
+  "name": "pwa-app",
+  "version": "1.0.0",
+  "description": "This repo hosts a standalone progressive web app that recreates the BBC \"Your Pictures\" gallery experience with a mobile-first layout, caption overlays, and swipe navigation.",
+  "main": "app.js",
+  "scripts": {
+    "deploy": "gh-pages -d dist" ,
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bumface11/pwa-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bumface11/pwa-app/issues"
+  },
+  "homepage": "https://bumface11.github.io/pwa-app",
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
