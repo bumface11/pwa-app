@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="Progressive Web App version of the BBC gallery / lightbox viewer.">
+    <title>BBC Gallery Viewer PWA</title>
+    <link rel="manifest" href="pwa-manifest.json">
+    <link rel="apple-touch-icon" href="icons/gallery128.png">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <img class="brand-icon" src="icons/gallery48.png" alt="" width="32" height="32">
+            <h1>BBC Gallery Viewer</h1>
+        </div>
+        <div class="header-actions">
+            <button id="reset-button" class="ghost-button" type="button">Load New</button>
+            <button id="install-button" class="ghost-button" type="button" hidden>Install</button>
+        </div>
+    </header>
+
+    <section class="ingest-panel" id="ingest-panel" aria-label="Load gallery options">
+        <h2>Load a gallery</h2>
+        <p>Paste the BBC "Your Pictures" article URL or drop the HTML you copied from the page.</p>
+        <div class="input-row">
+            <label class="sr-only" for="article-url">BBC article URL</label>
+            <input id="article-url" type="url" placeholder="https://www.bbc.co.uk/news/articles/..." autocomplete="off">
+            <button id="fetch-article" class="primary-button" type="button">Fetch</button>
+        </div>
+        <label class="sr-only" for="html-input">Article HTML or JSON</label>
+        <textarea id="html-input" rows="6" placeholder="Paste the article HTML or an array of image objects [{ src, caption }]"></textarea>
+        <div class="button-row">
+            <button id="parse-html" class="primary-button" type="button">Build gallery</button>
+            <button id="load-demo" class="ghost-button" type="button">Try demo images</button>
+        </div>
+        <p class="hint">Everything is processed locally in your browser. If the BBC site blocks the fetch request, copy the page HTML and paste it above.</p>
+    </section>
+
+    <main id="viewer" class="viewer hidden" aria-live="polite">
+        <div id="image-stage" class="image-stage">
+            <img id="hero-image" alt="BBC gallery image" draggable="false">
+            <div id="caption-overlay" class="caption-overlay">
+                <div id="caption-text" class="caption-text"></div>
+                <div class="caption-meta">
+                    <span id="image-index"></span>
+                </div>
+            </div>
+            <button id="prev-button" class="nav-button prev" type="button" aria-label="Show previous image">&#10094;</button>
+            <button id="next-button" class="nav-button next" type="button" aria-label="Show next image">&#10095;</button>
+        </div>
+        <div id="progress-dots" class="progress-dots" role="tablist" aria-label="Gallery navigation dots"></div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+
+    <script defer src="app.js"></script>
+</body>
+</html>
